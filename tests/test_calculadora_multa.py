@@ -44,3 +44,19 @@ def test_calcular_cuarentaDiasDeRetraso_noSuperaElTope():
     multa = calculadora.calcular(LIMITE, LIMITE + timedelta(days=40), es_monitor=False)
 
     assert multa == 50000
+
+
+def test_calcular_monitorConTresDiasDeRetraso_pagaLaMitad():
+    calculadora = CalculadoraMulta()
+
+    multa = calculadora.calcular(LIMITE, LIMITE + timedelta(days=3), es_monitor=True)
+
+    assert multa == 3000
+
+
+def test_calcular_monitorConCuarentaDias_pagaLaMitadDelTope():
+    calculadora = CalculadoraMulta()
+
+    multa = calculadora.calcular(LIMITE, LIMITE + timedelta(days=40), es_monitor=True)
+
+    assert multa == 25000
