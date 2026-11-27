@@ -12,3 +12,19 @@ def test_calcular_devueltoAntesDelLimite_noHayMulta():
     multa = calculadora.calcular(LIMITE, LIMITE - timedelta(days=1), es_monitor=False)
     # Assert
     assert multa == 0
+
+
+def test_calcular_devueltoElDiaLimite_noHayMulta():
+    calculadora = CalculadoraMulta()
+
+    multa = calculadora.calcular(LIMITE, LIMITE, es_monitor=False)
+
+    assert multa == 0
+
+
+def test_calcular_unDiaDeRetraso_cobraDosMil():
+    calculadora = CalculadoraMulta()
+
+    multa = calculadora.calcular(LIMITE, LIMITE + timedelta(days=1), es_monitor=False)
+
+    assert multa == 2000
