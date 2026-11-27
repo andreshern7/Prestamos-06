@@ -52,3 +52,11 @@ def test_estaDisponible_errorDelServidor500_lanzaServicioNoDisponible(httpserver
         adaptador.estaDisponible(12)
     # Assert
     assert str(error.value) == "HTTP 500"
+
+
+def test_estaDisponible_servidorApagado_lanzaServicioNoDisponible():
+    # Arrange: un puerto local donde no hay ningun servidor escuchando
+    adaptador = DisponibilidadEquiposHttp(url_base="http://127.0.0.1:9", timeout_segundos=1)
+    # Act + Assert
+    with pytest.raises(ServicioNoDisponible):
+        adaptador.estaDisponible(12)
