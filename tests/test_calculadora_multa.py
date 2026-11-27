@@ -28,3 +28,19 @@ def test_calcular_unDiaDeRetraso_cobraDosMil():
     multa = calculadora.calcular(LIMITE, LIMITE + timedelta(days=1), es_monitor=False)
 
     assert multa == 2000
+
+
+def test_calcular_veinticincoDiasDeRetraso_llegaJustoAlTope():
+    calculadora = CalculadoraMulta()
+
+    multa = calculadora.calcular(LIMITE, LIMITE + timedelta(days=25), es_monitor=False)
+
+    assert multa == 50000
+
+
+def test_calcular_cuarentaDiasDeRetraso_noSuperaElTope():
+    calculadora = CalculadoraMulta()
+
+    multa = calculadora.calcular(LIMITE, LIMITE + timedelta(days=40), es_monitor=False)
+
+    assert multa == 50000
