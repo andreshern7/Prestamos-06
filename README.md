@@ -1,5 +1,7 @@
 # Prestamos-06
 
+[![CI](https://github.com/andreshern7/Prestamos-06/actions/workflows/ci.yml/badge.svg)](https://github.com/andreshern7/Prestamos-06/actions/workflows/ci.yml)
+
 Laboratorio 6 de Ingenieria de Software II: pruebas unitarias, TDD, dobles de prueba,
 pruebas de integracion y cobertura sobre el dominio de prestamo de equipos.
 
