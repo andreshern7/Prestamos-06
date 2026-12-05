@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7          # descarga el código del repositorio
+      - uses: actions/setup-python@v7      # instala Python en el runner
+        with:
+          python-version: '3.13'
+      - name: Pruebas                      # el mismo comando del README
+        run: pip install -r requirements.txt && pytest
