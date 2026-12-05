@@ -1,4 +1,4 @@
-# Prestamos-1
+# Prestamos-06
 
 Laboratorio 6 de Ingenieria de Software II: pruebas unitarias, TDD, dobles de prueba,
 pruebas de integracion y cobertura sobre el dominio de prestamo de equipos.
@@ -19,6 +19,14 @@ pruebas de integracion y cobertura sobre el dominio de prestamo de equipos.
 domain/   reglas del negocio y contratos (sin red ni base de datos)
 data/     adaptadores hacia afuera (cliente HTTP)
 tests/    pruebas unitarias y de integracion
+```
+
+## Comando único de pruebas
+
+Instala las dependencias y ejecuta todas las pruebas. Es el mismo comando que usa el pipeline de CI:
+
+```bash
+pip install -r requirements.txt && pytest
 ```
 
 ## Comandos (Windows, PowerShell)
