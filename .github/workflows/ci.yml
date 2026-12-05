@@ -18,7 +18,13 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip                       # guarda las dependencias entre ejecuciones
       - name: Pruebas
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}   # disponible para las pruebas
         run: pip install -r requirements.txt && pytest
+      - name: Intentar imprimir el secreto
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: echo "El secreto es $JWT_SECRET"      # GitHub lo enmascara como ***
       - uses: actions/upload-artifact@v7
         if: always()
         with:
