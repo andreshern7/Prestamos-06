@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
+          cache: pip                       # guarda las dependencias entre ejecuciones
       - name: Pruebas
         run: pip install -r requirements.txt && pytest
       - uses: actions/upload-artifact@v7
@@ -32,6 +33,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+          cache: pip
       - name: Construir
         run: pip install build && python -m build   # genera dist/*.whl y dist/*.tar.gz
       - uses: actions/upload-artifact@v7
