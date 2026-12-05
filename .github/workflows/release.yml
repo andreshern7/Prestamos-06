@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']                            # se activa con etiquetas como v0.7.0
+
+permissions:
+  contents: write                           # permiso mínimo para crear la release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Probar y construir            # nunca se publica algo sin probar
+        run: pip install -r requirements.txt build && pytest && python -m build
+      - name: Publicar la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
