@@ -8,15 +8,33 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.12', '3.13']             # dos versiones en paralelo
     steps:
-      - uses: actions/checkout@v7          # descarga el código del repositorio
-      - uses: actions/setup-python@v7      # instala Python en el runner
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.13'
-      - name: Pruebas                      # falla si la cobertura queda bajo el umbral
+          python-version: ${{ matrix.python }}
+      - name: Pruebas
         run: pip install -r requirements.txt && pytest
       - uses: actions/upload-artifact@v7
-        if: always()                       # se publica aunque las pruebas fallen
+        if: always()
         with:
-          name: reportes
-          path: reports/                   # junit.xml, coverage.xml y cobertura/ (HTML)
+          name: reportes-${{ matrix.python }}
+          path: reports/
+
+  build:
+    needs: test                              # espera a que todas las variantes de test pasen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Construir
+        run: pip install build && python -m build   # genera dist/*.whl y dist/*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: aplicacion
+          path: dist/
